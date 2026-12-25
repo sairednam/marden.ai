@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marden — Daily AI Tools, Tech News & Prompts</title>
+  <meta name="description"
+    content="Copy-ready AI prompts, trending AI tools, and practical tech guides curated by Marden (@marden.ai)." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+
+    .hero-mesh {
+      background:
+        radial-gradient(circle at 80% 20%, rgba(99, 102, 241, 0.35), transparent 45%),
+        radial-gradient(circle at 15% 80%, rgba(14, 165, 233, 0.28), transparent 45%),
+        linear-gradient(135deg, #0b1120 0%, #111827 55%, #1e1b4b 100%);
+    }
+
+    .prompt-box::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .prompt-box::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.4);
+      border-radius: 9999px;
+    }
+
+    /* Infinite AI & Tech Tools Marquee */
+    @keyframes marquee {
+      0% {
+        transform: translateX(0%);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marquee 30s linear infinite;
+    }
+
+    .marquee-wrap:hover .animate-marquee {
+      animation-play-state: paused;
+    }
+
+    /* Floating Hero Logo Icons */
+    @keyframes floatSlow {
+
+      0%,
+      100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+
+      50% {
+        transform: translateY(-10px) rotate(2deg);
+      }
+    }
+
+    .float-1 {
+      animation: floatSlow 5.5s ease-in-out infinite;
+    }
+
+    .float-2 {
+      animation: floatSlow 7.5s ease-in-out infinite 0.8s;
+    }
+
+    .float-3 {
+      animation: floatSlow 6.5s ease-in-out infinite 1.6s;
+    }
+
+    .float-4 {
+      animation: floatSlow 8s ease-in-out infinite 0.4s;
+    }
+  </style>
+</head>
+
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- 1. Top Dark Navigation Bar -->
+  <header class="bg-[#111111] text-white sticky top-0 z-50 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-8">
+        <a href="#" class="flex items-center gap-2.5 font-extrabold text-xl tracking-tight">
+          <span
+            class="w-8 h-8 rounded-lg bg-gradient-to-br from-teal-400 to-indigo-500 flex items-center justify-center text-sm font-black text-slate-950">M</span>
+          <span>Marden</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-zinc-300">
+          <a href="#tools" class="hover:text-white transition">AI Tools</a>
+          <a href="#tech" class="hover:text-white transition">Tech Updates</a>
+          <a href="#prompts" class="hover:text-white transition">Prompts Library</a>
+          <a href="#guides" class="hover:text-white transition">Guides</a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="https://youtube.com" target="_blank" rel="noopener"
+          class="hidden sm:inline text-sm text-zinc-300 hover:text-white transition">
+          YouTube
+        </a>
+        <a href="https://instagram.com/marden.ai" target="_blank" rel="noopener"
+          class="px-4 py-2 rounded-lg text-sm font-semibold bg-white text-slate-950 hover:bg-zinc-200 transition">
+          Follow @marden.ai
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. Prominent Search Bar Strip -->
+  <section class="bg-white border-b border-slate-200 py-4 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-stretch md:items-center gap-3">
+      <div
+        class="flex-1 flex items-center bg-slate-50 border border-slate-300 rounded-xl overflow-hidden focus-within:ring-2 focus-within:ring-teal-500 focus-within:border-teal-500 transition">
+        <span class="pl-4 text-slate-400">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </span>
+        <input id="searchInput" type="text" placeholder="Search AI tools, Reel prompts, or tech guides..."
+          class="w-full px-3 py-3.5 bg-transparent text-slate-900 placeholder-slate-500 text-sm sm:text-base focus:outline-none" />
+        <button onclick="scrollToPrompts()"
+          class="bg-teal-600 hover:bg-teal-700 text-white font-semibold px-6 py-3.5 text-sm whitespace-nowrap transition">
+          Search
+        </button>
+      </div>
+      <div class="hidden lg:flex items-center gap-4 pl-2 text-xs text-slate-600">
+        <span class="px-3 py-2 rounded-lg bg-slate-100 font-semibold text-slate-800">Trending:</span>
+        <button onclick="quickSearch('UGC')" class="hover:text-teal-700 font-medium">UGC Video</button>
+        <button onclick="quickSearch('portrait')" class="hover:text-teal-700 font-medium">AI Portraits</button>
+        <button onclick="quickSearch('coding')" class="hover:text-teal-700 font-medium">Coding</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Featured Hero Banner -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 pb-8 w-full">
+    <div class="hero-mesh rounded-3xl p-8 sm:p-12 lg:p-16 text-white relative overflow-hidden shadow-xl">
+      <div class="max-w-xl relative z-10">
+        <div
+          class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-teal-300 text-xs font-semibold mb-5">
+          <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
+          Marden Hub • AI Tools, Prompts &amp; Tech
+        </div>
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+          Master AI Tools &amp;<br />
+          Daily Tech Faster.
+        </h1>
+        <p class="mt-4 text-slate-300 text-base sm:text-lg max-w-xl">
+          Every trending AI workflow, copy-ready prompt, and practical tech breakdown featured on <strong
+            class="text-white">@marden.ai</strong> Reels &amp; Shorts — organized in one free hub.
+        </p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href="#prompts"
+            class="px-6 py-3 rounded-xl bg-white text-slate-950 font-bold text-sm hover:bg-slate-200 transition">
+            Explore Prompts ↓
+          </a>
+          <a href="#tools"
+            class="px-6 py-3 rounded-xl bg-white/10 border border-white/20 text-white font-semibold text-sm hover:bg-white/20 transition">
+            Browse AI Tools
+          </a>
+        </div>
+      </div>
+
+      <!-- Floating AI & Tech Logo Icons (Desktop/Tablet) -->
+      <div class="pointer-events-none hidden lg:block absolute right-10 top-10 bottom-36 w-[26rem]">
+
+        <!-- 1. ChatGPT / OpenAI -->
+        <div
+          class="float-1 absolute top-0 left-2 w-14 h-14 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-md flex flex-col items-center justify-center shadow-xl">
+          <svg class="w-6 h-6 text-emerald-300" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M22.28 9.82a5.98 5.98 0 0 0-.52-4.91 6.05 6.05 0 0 0-6.51-2.9A6.07 6.07 0 0 0 4.98 4.18a5.98 5.98 0 0 0-4 2.9 6.05 6.05 0 0 0 .74 7.1 5.98 5.98 0 0 0 .51 4.91 6.05 6.05 0 0 0 6.51 2.9A5.98 5.98 0 0 0 13.26 24a6.06 6.06 0 0 0 5.77-4.21 5.99 5.99 0 0 0 4-2.9 6.06 6.06 0 0 0-.75-7.07zM13.26 22.43a4.48 4.48 0 0 1-2.88-1.04l.14-.08 4.78-2.76a.8.8 0 0 0 .39-.68v-6.74l2.02 1.17a.07.07 0 0 1 .04.05v5.58a4.5 4.5 0 0 1-4.49 4.5zM3.6 18.3a4.47 4.47 0 0 1-.53-3.01l.14.09 4.78 2.75c.24.14.54.14.79 0l5.84-3.37v2.33a.08.08 0 0 1-.03.06L9.74 19.95a4.5 4.5 0 0 1-6.14-1.65zM2.34 7.9a4.49 4.49 0 0 1 2.37-1.97v5.68a.77.77 0 0 0 .39.67l5.81 3.35-2.02 1.17a.08.08 0 0 1-.07 0l-4.83-2.79A4.5 4.5 0 0 1 2.34 7.87zm16.6 3.86-5.83-3.39 2.02-1.16a.08.08 0 0 1 .07 0l4.83 2.79a4.49 4.49 0 0 1-.68 8.1v-5.68a.79.79 0 0 0-.41-.66zm2.01-3.02-.14-.09-4.77-2.78a.78.78 0 0 0-.79 0L9.41 9.23V6.9a.07.07 0 0 1 .03-.06l4.83-2.79a4.5 4.5 0 0 1 6.68 4.66zM8.31 12.86l-2.02-1.16a.08.08 0 0 1-.04-.06V6.07a4.5 4.5 0 0 1 7.38-3.45l-.14.08-4.78 2.76a.8.8 0 0 0-.39.68zm1.1-2.36 2.6-1.5 2.6 1.5v3l-2.6 1.5-2.6-1.5z" />
+          </svg>
+          <span class="text-[9px] text-emerald-200 font-semibold mt-0.5">GPT</span>
+        </div>
+
+        <!-- 2. Google Gemini -->
+        <div
+          class="float-2 absolute top-4 left-28 w-16 h-16 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-md flex flex-col items-center justify-center shadow-xl">
+          <svg class="w-7 h-7 text-sky-300" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12 1C12 7.075 16.925 12 23 12C16.925 12 12 16.925 12 23C12 16.925 7.075 12 1 12C7.075 12 12 7.075 12 1Z" />
+          </svg>
+          <span class="text-[9px] text-sky-200 font-semibold mt-0.5">Gemini</span>
+        </div>
+
+        <!-- 3. Claude -->
+        <div
+          class="float-3 absolute top-0 right-14 w-14 h-14 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-md flex flex-col items-center justify-center shadow-xl">
+          <svg class="w-6 h-6 text-amber-300" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12 2l2.1 6.4L20.5 6l-4.2 5.2L22 14l-6.6.8L17 21l-5-4.3L7 21l1.6-6.2L2 14l5.7-2.8L3.5 6l6.4 2.4L12 2z" />
+          </svg>
+          <span class="text-[9px] text-amber-200 font-semibold mt-0.5">Claude</span>
+        </div>
+
+        <!-- 4. Cursor -->
+        <div
+          class="float-4 absolute top-24 left-12 w-16 h-16 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-md flex flex-col items-center justify-center shadow-xl">
+          <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linejoin="round">
+            <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z" />
+            <path d="M12 22V12" />
+            <path d="M21 7l-9 5-9-5" />
+          </svg>
+          <span class="text-[9px] text-zinc-200 font-semibold mt-0.5">Cursor</span>
+        </div>
+
+        <!-- 5. Antigravity -->
+        <div
+          class="float-1 absolute top-24 right-20 w-16 h-16 rounded-2xl bg-indigo-500/20 border border-indigo-400/35 backdrop-blur-md flex flex-col items-center justify-center shadow-xl">
+          <svg class="w-6 h-6 text-indigo-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l8 16h-4.5L12 11l-3.5 8H4L12 3z" />
+          </svg>
+          <span class="text-[8px] text-indigo-200 font-semibold mt-0.5">Antigravity</span>
+        </div>
+
+        <!-- 6. BlackSeek / DeepSeek -->
+        <div
+          class="float-2 absolute top-44 right-0 w-16 h-16 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-md flex flex-col items-center justify-center shadow-xl">
+          <svg class="w-6 h-6 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M21 21l-4.35-4.35" />
+            <circle cx="11" cy="11" r="2.5" fill="currentColor" />
+          </svg>
+          <span class="text-[8px] text-cyan-200 font-semibold mt-0.5">BlackSeek</span>
+        </div>
+
+        <!-- 7. Kling / AI Video -->
+        <div
+          class="float-3 absolute bottom-8 left-4 w-14 h-14 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-md flex flex-col items-center justify-center shadow-xl">
+          <svg class="w-6 h-6 text-purple-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="15" height="16" rx="3" />
+            <path d="m17 10 5-3v10l-5-3z" />
+          </svg>
+          <span class="text-[9px] text-purple-200 font-semibold mt-0.5">Video</span>
+        </div>
+
+        <!-- 8. Image Gen -->
+        <div
+          class="float-4 absolute bottom-4 left-32 w-14 h-14 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-md flex flex-col items-center justify-center shadow-xl">
+          <svg class="w-6 h-6 text-pink-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="3" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <path d="m21 15-5-5L5 21" />
+          </svg>
+          <span class="text-[9px] text-pink-200 font-semibold mt-0.5">Image</span>
+        </div>
+
+        <!-- 9. Coding / Dev -->
+        <div
+          class="float-1 absolute bottom-10 right-20 w-14 h-14 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-md flex flex-col items-center justify-center shadow-xl">
+          <svg class="w-6 h-6 text-teal-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6" />
+            <polyline points="8 6 2 12 8 18" />
+          </svg>
+          <span class="text-[9px] text-teal-200 font-semibold mt-0.5">Code</span>
+        </div>
+
+      </div>
+
+      <!-- Floating Bottom Feature Strip -->
+      <div
+        class="relative z-10 mt-10 bg-white text-slate-900 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-lg">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-teal-700">Latest Reel Drop</span>
+          <p class="text-base sm:text-lg font-bold mt-0.5">New Year 2027 AI Image &amp; Video Prompts</p>
+          <p class="text-xs text-slate-500">Free copy-ready prompts + step-by-step guide</p>
+        </div>
+        <a href="#prompts"
+          class="px-5 py-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 text-white text-sm font-semibold whitespace-nowrap transition">
+          Get Prompts →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Infinite Moving AI & Tech Tools Strip -->
+  <section class="w-full overflow-hidden border-y border-slate-200 bg-white py-3.5 mb-12 marquee-wrap">
+    <div class="animate-marquee items-center gap-4 text-sm font-semibold text-slate-700">
+      <!-- Set 1 -->
+      <span class="px-4 py-1.5 rounded-full bg-slate-100 border border-slate-200">ChatGPT</span>
+      <span class="px-4 py-1.5 rounded-full bg-slate-100 border border-slate-200">Google Gemini</span>
+      <span class="px-4 py-1.5 rounded-full bg-slate-100 border border-slate-200">Claude</span>
+      <span class="px-4 py-1.5 rounded-full bg-slate-100 border border-slate-200">Cursor</span>
+      <span class="px-4 py-1.5 rounded-full bg-slate-100 border border-slate-200">Antigravity</span>
+      <span class="px-4 py-1.5 rounded-full bg-slate-100 border border-slate-200">BlackSeek</span>
+      <span class="px-4 py-1.5 rounded-full bg-slate-100 border border-slate-200">DeepSeek</span>
+      <span class="px-4 py-1.5 rounded-full bg-slate-100 border border-slate-200">Midjourney</span>
+      <span class="px-4 py-1.5 rounded-full bg-slate-100 border border-slate-200">Kling AI</span>
+      <span class="px-4 py-1.5 rounded-full bg-slate-100 border border-slate-200">Runway</span>
+      <span class="px-4 py-1.5 rounded-full bg-slate-100 border border-slate-200">Perplexity</span>
+      <span class="px-4 py-1.5 rounded-full bg-slate-100 border border-slate-200">Cloudflare Pages</span>
+      <span class="px-4 py-1.5 rounded-full bg-slate-100 border border-slate-200">Tailwind CSS</span>
+      <span class="px-4 py-1.5 rounded-full bg-slate-100 border border-slate-200">GitHub</span>
+      <!-- Set 2 (duplicate for seamless loop) -->
+      <span class="px-4 py-1.5 rounded-full bg-slate-100 border border-slate-200">ChatGPT</span>
+      <span class="px-4 py-1.5 rounded-full bg-slate-100 border border-slate-200">Google Gemini</span>
+      <span class="px-4 py-1.5 rounded-full bg-slate-100 border border-slate-200">Claude</span>
+      <span class="px-4 py-1.5 rounded-full bg-slate-100 border border-slate-200">Cursor</span>
+      <span class="px-4 py-1.5 rounded-full bg-slate-100 border border-slate-200">Antigravity</span>
+      <span class="px-4 py-1.5 rounded-full bg-slate-100 border border-slate-200">BlackSeek</span>
+      <span class="px-4 py-1.5 rounded-full bg-slate-100 border border-slate-200">DeepSeek</span>
+      <span class="px-4 py-1.5 rounded-full bg-slate-100 border border-slate-200">Midjourney</span>
+      <span class="px-4 py-1.5 rounded-full bg-slate-100 border border-slate-200">Kling AI</span>
+      <span class="px-4 py-1.5 rounded-full bg-slate-100 border border-slate-200">Runway</span>
+      <span class="px-4 py-1.5 rounded-full bg-slate-100 border border-slate-200">Perplexity</span>
+      <span class="px-4 py-1.5 rounded-full bg-slate-100 border border-slate-200">Cloudflare Pages</span>
+      <span class="px-4 py-1.5 rounded-full bg-slate-100 border border-slate-200">Tailwind CSS</span>
+      <span class="px-4 py-1.5 rounded-full bg-slate-100 border border-slate-200">GitHub</span>
+    </div>
+  </section>
+
+  <!-- 5. What We Cover: AI Tools & Tech Section -->
+  <section id="tools" class="max-w-7xl mx-auto px-4 sm:px-6 pb-14 w-full">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">What We Cover on Marden</h2>
+        <p class="text-slate-600 text-sm mt-1">Practical resources beyond just prompts — tools, tutorials, and tech
+          news.</p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="tech">
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 hover:shadow-md transition">
+        <span class="inline-block px-2.5 py-1 rounded-lg bg-teal-50 text-teal-700 text-xs font-bold mb-3">AI
+          Tools</span>
+        <h3 class="font-bold text-slate-900 text-base">Best Free AI Tools</h3>
+        <p class="text-sm text-slate-600 mt-1">Tested image, video, and voice generators that actually save you hours.
+        </p>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 hover:shadow-md transition">
+        <span
+          class="inline-block px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold mb-3">Prompts</span>
+        <h3 class="font-bold text-slate-900 text-base">Copy-Ready Prompts</h3>
+        <p class="text-sm text-slate-600 mt-1">Exact Reel &amp; Shorts prompts for UGC ads, cinematic videos, and
+          portraits.</p>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 hover:shadow-md transition">
+        <span class="inline-block px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 text-xs font-bold mb-3">Tech
+          News</span>
+        <h3 class="font-bold text-slate-900 text-base">Tech &amp; Updates</h3>
+        <p class="text-sm text-slate-600 mt-1">Quick breakdowns of new AI launches, developer tools, and app updates.
+        </p>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 hover:shadow-md transition">
+        <span
+          class="inline-block px-2.5 py-1 rounded-lg bg-purple-50 text-purple-700 text-xs font-bold mb-3">Workflows</span>
+        <h3 class="font-bold text-slate-900 text-base">Creator Systems</h3>
+        <p class="text-sm text-slate-600 mt-1">Step-by-step guides to automate editing, content, and coding tasks.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Scroll-Down Prompts Library (Light/White Theme) -->
+  <section id="prompts" class="bg-slate-50 text-slate-900 py-16 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-600">Free Prompt Library</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">Copy &amp; Paste Prompts</h2>
+          <p class="text-slate-600 text-sm mt-1">Tap any button below to copy the exact prompt directly to your
+            clipboard.</p>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="flex flex-wrap gap-2" id="filterButtons">
+          <button data-cat="all"
+            class="filter-btn active px-4 py-1.5 rounded-full text-xs font-semibold bg-teal-600 text-white transition">All</button>
+          <button data-cat="video"
+            class="filter-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white border border-slate-300 text-slate-700 hover:border-teal-500 transition">Video
+            / Reels</button>
+          <button data-cat="image"
+            class="filter-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white border border-slate-300 text-slate-700 hover:border-teal-500 transition">AI
+            Images</button>
+          <button data-cat="productivity"
+            class="filter-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white border border-slate-300 text-slate-700 hover:border-teal-500 transition">Productivity</button>
+          <button data-cat="coding"
+            class="filter-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white border border-slate-300 text-slate-700 hover:border-teal-500 transition">Coding</button>
+        </div>
+      </div>
+
+      <!-- Prompt Cards Grid -->
+      <div id="promptGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+        <!-- Card 1 -->
+        <article
+          class="prompt-card bg-white border border-slate-200 hover:border-teal-500/60 hover:shadow-md rounded-2xl p-5 flex flex-col justify-between transition"
+          data-cat="video" data-keywords="ugc reel smartphone product ad video">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span
+                class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">Video
+                / Reels</span>
+              <span class="text-xs text-slate-500">9:16 Vertical</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">Realistic Smartphone UGC Ad</h3>
+            <p class="text-sm text-slate-600 mt-1">Turn any product photo into a handheld, natural-looking vertical
+              creator video.</p>
+            <pre
+              class="prompt-text prompt-box mt-4 p-3.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-mono text-slate-800 whitespace-pre-wrap leading-relaxed max-h-40 overflow-y-auto">9:16 vertical smartphone selfie video, natural indoor daylight, slight handheld camera shake, realistic skin texture, creator holding the product casually at chest level and speaking directly to camera with authentic hand gestures, crisp direct microphone audio, no studio lighting, no subtitles, no text overlays.</pre>
+          </div>
+          <button onclick="copyPrompt(this)"
+            class="mt-4 w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold transition flex items-center justify-center gap-2">
+            <span>Copy Prompt</span>
+          </button>
+        </article>
+
+        <!-- Card 2 -->
+        <article
+          class="prompt-card bg-white border border-slate-200 hover:border-teal-500/60 hover:shadow-md rounded-2xl p-5 flex flex-col justify-between transition"
+          data-cat="image" data-keywords="portrait studio creator youtube thumbnail image">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span
+                class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-purple-50 text-purple-700 border border-purple-200">AI
+                Images</span>
+              <span class="text-xs text-slate-500">Photorealistic</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">Creator Podcast / Interview Portrait</h3>
+            <p class="text-sm text-slate-600 mt-1">Clean YouTube interview lighting with shallow depth of field and
+              natural skin tones.</p>
+            <pre
+              class="prompt-text prompt-box mt-4 p-3.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-mono text-slate-800 whitespace-pre-wrap leading-relaxed max-h-40 overflow-y-auto">9:16 candid medium shot of a tech creator seated in a modern dark podcast studio, warm key light and subtle cool rim light, dynamic condenser mic slightly off-center, blurred neon bookshelf background, natural hand gesture while explaining a concept, shot on 50mm f/1.8 lens, natural skin texture, zero over-smoothing.</pre>
+          </div>
+          <button onclick="copyPrompt(this)"
+            class="mt-4 w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold transition flex items-center justify-center gap-2">
+            <span>Copy Prompt</span>
+          </button>
+        </article>
+
+        <!-- Card 3 -->
+        <article
+          class="prompt-card bg-white border border-slate-200 hover:border-teal-500/60 hover:shadow-md rounded-2xl p-5 flex flex-col justify-between transition"
+          data-cat="productivity" data-keywords="learn study tutor summarize productivity">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span
+                class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Productivity</span>
+              <span class="text-xs text-slate-500">ChatGPT / Gemini</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">80/20 Fast-Track Skill Tutor</h3>
+            <p class="text-sm text-slate-600 mt-1">Learn any complex topic in 20% of the time with practical daily
+              checkpoints.</p>
+            <pre
+              class="prompt-text prompt-box mt-4 p-3.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-mono text-slate-800 whitespace-pre-wrap leading-relaxed max-h-40 overflow-y-auto">Act as a practical mentor. I want to learn [TOPIC] from beginner level. Identify the 20% of concepts that give 80% of real-world results. Build a 14-day roadmap where each day has: 1 core concept explained simply, 1 hands-on mini-exercise (under 30 mins), and 1 check question to test if I really understood it.</pre>
+          </div>
+          <button onclick="copyPrompt(this)"
+            class="mt-4 w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold transition flex items-center justify-center gap-2">
+            <span>Copy Prompt</span>
+          </button>
+        </article>
+
+        <!-- Card 4 -->
+        <article
+          class="prompt-card bg-white border border-slate-200 hover:border-teal-500/60 hover:shadow-md rounded-2xl p-5 flex flex-col justify-between transition"
+          data-cat="coding" data-keywords="code debug frontend html tailwind review">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span
+                class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">Coding</span>
+              <span class="text-xs text-slate-500">Web Dev</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">Senior Code Reviewer &amp; Debugger</h3>
+            <p class="text-sm text-slate-600 mt-1">Fix bugs cleanly and understand why the fix works instead of blind
+              copy-pasting.</p>
+            <pre
+              class="prompt-text prompt-box mt-4 p-3.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-mono text-slate-800 whitespace-pre-wrap leading-relaxed max-h-40 overflow-y-auto">Review the code below like a senior engineer. Do three things:
+1. Identify the exact root cause of any bug or bad practice in plain English.
+2. Provide the cleanest, fixed version of the code.
+3. Explain the single key lesson I should remember so I avoid making this mistake again.
+
+[PASTE CODE HERE]</pre>
+          </div>
+          <button onclick="copyPrompt(this)"
+            class="mt-4 w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold transition flex items-center justify-center gap-2">
+            <span>Copy Prompt</span>
+          </button>
+        </article>
+
+      </div>
+
+      <p id="noResults" class="hidden text-center text-slate-500 py-12 text-sm">
+        No prompts match that search. Try clearing your filter.
+      </p>
+    </div>
+  </section>
+
+  <!-- 7. Bottom CTA & Footer -->
+  <footer id="guides" class="bg-white border-t border-slate-200 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 text-center">
+      <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">Get new AI tools &amp; prompts every day</h3>
+      <p class="text-slate-600 text-sm mt-2 max-w-md mx-auto">
+        Follow <strong class="text-slate-900">@marden.ai</strong> on Instagram and comment on any Reel to get the direct
+        guide link in your DMs.
+      </p>
+      <div class="mt-5 flex justify-center gap-3">
+        <a href="https://instagram.com/marden.ai" target="_blank" rel="noopener"
+          class="px-5 py-2.5 rounded-xl bg-slate-950 text-white font-semibold text-sm hover:bg-slate-800 transition">
+          Instagram (@marden.ai)
+        </a>
+        <a href="https://youtube.com" target="_blank" rel="noopener"
+          class="px-5 py-2.5 rounded-xl bg-slate-100 border border-slate-300 text-slate-900 font-semibold text-sm hover:bg-slate-200 transition">
+          YouTube Shorts
+        </a>
+      </div>
+      <p class="mt-8 text-xs text-slate-500">© 2026 Marden — Built for practical AI &amp; tech creators.</p>
+    </div>
+  </footer>
+
+  <!-- Interactive Scripts -->
+  <script>
+    function copyPrompt(btn) {
+      const card = btn.closest('.prompt-card');
+      const text = card.querySelector('.prompt-text').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const label = btn.querySelector('span');
+        const original = label.textContent;
+        label.textContent = 'Copied!';
+        btn.classList.remove('bg-teal-600', 'hover:bg-teal-700');
+        btn.classList.add('bg-emerald-600');
+        setTimeout(() => {
+          label.textContent = original;
+          btn.classList.remove('bg-emerald-600');
+          btn.classList.add('bg-teal-600', 'hover:bg-teal-700');
+        }, 1800);
+      });
+    }
+
+    const searchInput = document.getElementById('searchInput');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.prompt-card');
+    const noResults = document.getElementById('noResults');
+    let activeCat = 'all';
+
+    function filterCards() {
+      const query = searchInput.value.toLowerCase().trim();
+      let visible = 0;
+
+      cards.forEach(card => {
+        const cat = card.dataset.cat;
+        const text = (card.innerText + ' ' + card.dataset.keywords).toLowerCase();
+        const matchCat = activeCat === 'all' || cat === activeCat;
+        const matchQuery = !query || text.includes(query);
+        const show = matchCat && matchQuery;
+        card.classList.toggle('hidden', !show);
+        if (show) visible++;
+      });
+
+      noResults.classList.toggle('hidden', visible > 0);
+    }
+
+    function scrollToPrompts() {
+      filterCards();
+      document.getElementById('prompts').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function quickSearch(term) {
+      searchInput.value = term;
+      scrollToPrompts();
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-teal-600', 'text-white', 'font-semibold');
+          b.classList.add('bg-white', 'border', 'border-slate-300', 'text-slate-700', 'font-medium');
+        });
+        btn.classList.add('bg-teal-600', 'text-white', 'font-semibold');
+        btn.classList.remove('bg-white', 'border', 'border-slate-300', 'text-slate-700', 'font-medium');
+        activeCat = btn.dataset.cat;
+        filterCards();
+      });
+    });
+
+    searchInput.addEventListener('input', filterCards);
+  </script>
+  <footer class="border-t border-slate-800 py-6 text-center text-sm text-slate-400 space-x-4">
+    <a href="/about.html" class="hover:text-white">About Us</a>
+    <a href="/contact.html" class="hover:text-white">Contact</a>
+    <a href="/privacy-policy.html" class="hover:text-white">Privacy Policy</a>
+    <a href="/terms.html" class="hover:text-white">Terms of Service</a>
+    <p class="mt-3 text-xs text-slate-500">&copy; 2026 Marden. All rights reserved.</p>
+  </footer>
+</body>
+
+</html>
