@@ -1,0 +1,34 @@
+{
+  "number": 1,
+  "slug": "red-block-name-poster-side-profile",
+  "title": "Red Block Name Poster (Side Profile AI Prompt Guide)",
+  "metaDescription": "Create a minimalist red block name poster with your side profile in ChatGPT or Gemini. Copy the exact prompt, customize your name, and follow quick fixes.",
+  "category": "Poster Design",
+  "author": "Marden",
+  "publishDate": "2026-12-28",
+  "intro": "Most AI portraits blend into the feed because they rely on neon skies and heavy glow effects. This poster takes the opposite route with a plain off-white background, one bold deep-red block, and a sharp black-and-white side profile paired with your handwritten signature.",
+  "prompts": [
+    {
+      "title": "Red Block Name Poster",
+      "note": "Works cleanly for both men and women. Only red, black, and white are used so your face and signature stay the hero of the frame.",
+      "ratio": "3:4 Instagram Post",
+      "image": "images/01-red-block-name-poster-side-profile.webp",
+      "alt": "Red Block Name Poster (Side Profile AI Prompt Guide) reference example image",
+      "prompt": "Use the uploaded reference photo for the person's face and keep their exact facial identity, skin tone and age. The prompt works for both men and women. Output must be STRICTLY 3:4 vertical (Instagram post). Design a clean minimalist name poster. The background is plain off-white with wide margins, and a tall solid deep-red rectangle sits in the centre. In front of it stands a high-contrast black and white cut-out of the person from the chest up, seen from a low angle in three-quarter side profile facing left, chin raised, gaze lifted beyond the frame. They wear black rectangular sunglasses, a small hoop earring and a black ribbed knit sweater, with natural textured hair showing crisp individual strands. The head stays inside the red block while the shoulders extend past its edges, and the bottom of the sweater fades softly into the white page. Across the chest, write [YOUR NAME] in a large flowing red handwritten signature with a long underline stroke. Below it, centre the small widely spaced capitals \"DISCIPLINE • DEDICATION • DESTINY\" with red dots, and under that a small red serif monogram of the person's initials between two thin lines. Hard directional studio light, strong shadows on the neck and jaw, only red, black and white, confident editorial mood.\n\nAdapt the outfit naturally to the person's gender while keeping the same style and colours. For a woman, use a similar black knit sweater in a natural feminine fit. Take any facial hair only from the reference photo.\n\nApart from the design text described above: no text, no watermark, no logos, no extra people, no distorted hands or faces."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Should my uploaded selfie face the camera or sideways?",
+      "a": "A sideways or three-quarter profile works much better here. Straight front-facing photos force the generator to guess your side jawline."
+    },
+    {
+      "q": "Does this prompt work for both men and women?",
+      "a": "Yes. The prompt adapts the black ribbed knit sweater naturally and pulls facial hair only from your reference photo."
+    },
+    {
+      "q": "How do I put my own initials in the bottom monogram?",
+      "a": "Add your exact initials in quotes right after the tagline, for example: small red serif monogram reading 'SK' between two thin lines."
+    }
+  ]
+}
