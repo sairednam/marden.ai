@@ -1,0 +1,37 @@
+{
+  "slug": "paper-craft-felt-world-video-prompt",
+  "title": "Viral Paper Cut AI Video Prompt (Muse, Google Flow + Instagram Edits)",
+  "metaDescription": "Create the trending Paper Cut AI video with or without a Muse account using Google Flow and Instagram Edits. Download the reference video, copy the exact prompt, and add the Aeroplane song.",
+  "category": "AI Video Prompts",
+  "author": "Marden",
+  "publishDate": "2026-12-29",
+  "intro": "The trending Paper Cut video edit is taking over Instagram Reels right now. Whether you already have a Muse account or want to make it free on your phone with Google Flow, this guide gives you the exact prompt, downloadable reference video, and every step to finish it with the Aeroplane song in Instagram Edits.",
+  "prompts": [
+    {
+      "title": "Paper Cut 6-Scene AI Video Prompt",
+      "note": "Paste into Muse with your straight-facing photo, or into Google Flow with both the Reference Video and your photo. Finish in Instagram Edits with the Aeroplane song.",
+      "ratio": "9:16 Vertical Reel",
+      "image": "",
+      "alt": "Trending Paper Cut 6-scene AI video example",
+      "prompt": "first, a crumpled paper ball opens flat to reveal my caricature drawing, which lifts off the paper and transforms into real me smiling at the camera; second, I fly joyfully on a giant white paper aeroplane through a pastel paper-craft sky with felt clouds, a paper sun and paper birds; third, I twirl in a felt candy land with lollipop trees, gumdrop bushes and falling confetti; fourth, I ride a friendly pastel paper-craft dragon through felt clouds and paper stars; fifth, I slide down a giant felt watermelon slide with splashing felt droplets; and sixth, I stand in a rainbow felt hot-air balloon over a miniature felt town at sunset with both hands resting on the basket, smiling softly with my hair in the breeze, with no waving or goodbye gesture, no text, no watermark and no other people."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Why does the prompt specify no waving or goodbye gesture?",
+      "a": "Without that line, video generators often force an awkward hand-waving pose at the end. Keeping both hands resting calmly on the balloon basket makes the sunset ending look peaceful and cinematic."
+    },
+    {
+      "q": "What if I do not have a Muse account?",
+      "a": "Download the Google Flow app from the Play Store, save the Reference Video from this page, then upload both the Reference Video and your straight-facing photo along with the prompt."
+    },
+    {
+      "q": "What kind of reference photo works best?",
+      "a": "Use a clear, bright photo looking straight at the camera without sunglasses or heavy shadows so your face stays consistent across all six scenes."
+    },
+    {
+      "q": "How do I add the Aeroplane song?",
+      "a": "Open the Instagram Edits app, tap the Plus icon to load your saved video, choose Add Audio to select the trending Aeroplane song, then tap Export at the top."
+    }
+  ]
+}
