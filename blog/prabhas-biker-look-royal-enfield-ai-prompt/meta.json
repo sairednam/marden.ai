@@ -1,0 +1,37 @@
+{
+  "slug": "prabhas-biker-look-royal-enfield-ai-prompt",
+  "title": "Prabhas Stylish Biker Look AI Prompt (Royal Enfield + ChatGPT)",
+  "metaDescription": "Recreate the stylish Prabhas biker look on a royal-blue Royal Enfield using your own face in ChatGPT. Download the clean reference image, copy the exact dual-reference prompt, and generate in minutes.",
+  "category": "AI Image Prompts",
+  "author": "Marden",
+  "publishDate": "2027-01-02",
+  "intro": "The rugged Prabhas biker look on a royal-blue Royal Enfield is blowing up on Instagram right now. Instead of producing a random lookalike or blending two faces together, this dual-reference prompt strictly copies the denim shirt, black NY cap, motorcycle, and sunlight from Reference Image 1 while locking your real face and exact skin tone from Reference Image 2.",
+  "prompts": [
+    {
+      "title": "Prabhas Stylish Biker Look (Royal Enfield)",
+      "note": "Upload Reference Image 1 (style template) first in ChatGPT, then 1 or 2 clear photos of yourself as Reference Image 2, and paste this prompt.",
+      "ratio": "9:16 Vertical",
+      "image": "images/reference-biker-look.jpg",
+      "alt": "Stylish biker look in stonewashed denim shirt, black NY cap and sunglasses sitting on a royal-blue Royal Enfield motorcycle",
+      "prompt": "Use the two uploaded reference images with strictly separated purposes. Do not mix or blend the identities of the two individuals.\n\nREFERENCE IMAGE 1 — VISUAL TEMPLATE ONLY\n\nUse Reference Image 1 exclusively for clothing, accessories, hairstyle, beard styling, pose, motorcycle, background, environment, lighting direction, camera angle, framing, composition, and photographic style.\n\nCompletely disregard the original person's facial identity, facial anatomy, skin complexion, skin undertone, and facial proportions in Reference Image 1.\n\nREFERENCE IMAGE 2 — ABSOLUTE IDENTITY REFERENCE\n\nThe person in Reference Image 2 must be the actual person appearing in the final photograph.\n\nPreserve their original identity with maximum accuracy, including:\n\n- Exact facial structure and facial proportions.\n- Exact natural skin tone, complexion, and skin undertone.\n- Exact nose shape, width, and proportions.\n- Exact lip shape and thickness.\n- Exact jawline, chin, and cheekbone structure.\n- Exact forehead shape and facial width.\n- Exact eye shape, eyebrow structure, and eye spacing.\n- Exact ear shape and placement.\n- Natural facial asymmetry and distinctive facial characteristics.\n- Original age appearance and natural skin texture.\n\nDo not beautify, reshape, whiten, darken, tan, smooth, or artificially enhance the person's face.\n\nSTRICT SKIN TONE LOCK\n\nThe skin tone of the face, ears, neck, arms, and hands must originate exclusively from Reference Image 2.\n\nDo not transfer the skin complexion, warmth, pigmentation, or undertone of the person in Reference Image 1. Apply the original scene's lighting naturally to the target person's skin without changing their underlying complexion.\n\nMaintain consistent and realistic skin pigmentation throughout the entire visible body.\n\nEXACT VISUAL REPLICATION\n\nReproduce every non-identity visual element from Reference Image 1 as accurately as possible:\n\n- Same black baseball cap with raised black embroidered NY logo, including its exact angle and placement.\n- Same black sunglasses, frame design, lens shape, and reflections.\n- Same medium-length wavy black hairstyle extending beneath the cap.\n- Same thick black beard and connected moustache styling, adapted naturally to the facial anatomy of Reference Image 2 without changing the underlying face shape.\n- Same blue stonewashed denim shirt, stitching, fabric texture, distressed detailing, chest pockets, metallic buttons, open collar, and rolled-up sleeves.\n- Same light grey trousers and black wristwatch.\n- Same royal-blue Royal Enfield motorcycle, chrome circular headlight, handlebars, amber indicators, and bodywork.\n- Same sitting posture, shoulder alignment, arm placement, hand positioning, head rotation, and gaze direction.\n- Same green chain-link fence, horizontal metal bars, and background foliage.\n- Same camera position, perspective, focal length appearance, subject placement, framing, and depth of field.\n- Same sunlight direction, shadow geometry, environmental colors, contrast, and photographic atmosphere.\n\nApply the styling to the person from Reference Image 2 rather than transforming that person into the individual from Reference Image 1.\n\nIDENTITY PRIORITY OVERRIDE\n\nIf any facial characteristic, skin tone, facial proportion, or anatomical detail conflicts between the two references, always prioritize Reference Image 2 without exception.\n\nDo not generate a lookalike. Do not create a hybrid face. Do not reconstruct the face using the facial features of Reference Image 1.\n\nThe final photograph must be immediately recognizable as the person from Reference Image 2, dressed and styled exactly like Reference Image 1.\n\nMaintain realistic facial anatomy beneath the beard and sunglasses. The visible nose, cheeks, lips, ears, jawline, and skin must remain faithful to Reference Image 2.\n\nCreate a seamless, ultra-photorealistic photograph with natural skin pores, authentic fabric textures, physically accurate lighting, realistic shadows, and detailed metallic reflections.\n\nOutput a clean vertical 9:16 high-resolution photograph without screenshot borders, mobile interface elements, comment sections, watermarks, or additional text.\n\nFINAL INSTRUCTION: Copy the entire scene and styling from Reference Image 1. Copy the person's identity and natural skin complexion exclusively from Reference Image 2. Change nothing else unnecessarily."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "In what order should I upload the images in ChatGPT?",
+      "a": "Upload the downloaded Reference Image 1 (the biker style template) first, then upload 1 or 2 clear photos of yourself as Reference Image 2. That way the prompt rules map cleanly to the exact images."
+    },
+    {
+      "q": "Will it mix my face with Prabhas's face?",
+      "a": "No, as long as you keep the full IDENTITY PRIORITY OVERRIDE and STRICT SKIN TONE LOCK sections intact. Those lines force ChatGPT to use Reference Image 1 strictly for clothes, bike, pose, and lighting while keeping your exact face and skin tone."
+    },
+    {
+      "q": "Should I upload one or two photos of myself?",
+      "a": "One sharp front or three-quarter daylight photo works well, and adding a second angle (side profile or relaxed smile) helps ChatGPT preserve your jawline, nose, and beard structure even more accurately."
+    },
+    {
+      "q": "Can I use this prompt in Gemini too?",
+      "a": "Yes, though ChatGPT tends to follow long dual-reference separation prompts slightly more strictly on the first attempt."
+    }
+  ]
+}
